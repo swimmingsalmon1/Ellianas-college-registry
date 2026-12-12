@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Special+Elite&display=swap');
 
 :root {
@@ -26,12 +27,12 @@ body {
   background-size: 5px 5px;
   color: var(--brown);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .banner {
-  min-height: 270px;
-  padding: 70px 20px;
+  min-height: 280px;
+  padding: 65px 20px;
   text-align: center;
   color: var(--cream);
   background:
@@ -40,22 +41,30 @@ body {
   border-bottom: 7px double var(--paper);
 }
 
+.small-heading,
+.eyebrow,
+.music-caption {
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
 .banner h1 {
   font-size: clamp(38px, 8vw, 68px);
   font-weight: 500;
-  margin: 0;
+  margin: 15px 0;
   letter-spacing: 2px;
 }
 
-.banner p {
+.subtitle {
   font-family: 'Special Elite', monospace;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
 nav {
   background: var(--plum);
-  padding: 16px;
+  padding: 18px 10px;
   text-align: center;
   border-bottom: 3px solid var(--paper);
 }
@@ -75,33 +84,112 @@ nav a:hover {
 
 main {
   max-width: 900px;
-  margin: 35px auto;
+  margin: 40px auto;
   padding: 0 18px;
 }
 
 section {
   background: var(--cream);
-  padding: 30px;
-  margin-bottom: 25px;
+  padding: 35px;
+  margin-bottom: 30px;
   border: 1px solid var(--paper);
   box-shadow: 5px 5px 0 #292f2344;
 }
 
 section h2 {
   color: var(--plum);
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 600;
   border-bottom: 1px solid var(--muted);
-  padding-bottom: 10px;
+  padding-bottom: 12px;
 }
 
 section p {
   line-height: 1.7;
 }
 
+.eyebrow {
+  color: var(--muted);
+}
+
 .welcome {
   text-align: center;
   background: var(--paper);
+}
+
+.music {
+  max-width: 420px;
+  margin: 35px auto 5px;
+}
+
+.music-caption {
+  color: var(--plum);
+  margin-bottom: 22px;
+}
+
+.vinyl {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  margin: 0 auto 25px;
+  position: relative;
+  background:
+    repeating-radial-gradient(
+      circle,
+      #191817 0px,
+      #191817 3px,
+      #292725 4px,
+      #111110 5px,
+      #191817 7px
+    );
+  box-shadow:
+    0 5px 12px #0004,
+    inset 0 0 12px #000;
+  animation: spin 5s linear infinite;
+}
+
+.vinyl::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 1px solid #ffffff15;
+}
+
+.vinyl-label {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--plum);
+  border: 4px double #b9a58b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--cream);
+  font-family: 'Special Elite', monospace;
+  font-size: 13px;
+}
+
+.vinyl-label::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #171715;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .wishlist {
@@ -121,48 +209,16 @@ footer {
 @media (max-width: 600px) {
   nav a {
     display: inline-block;
-    margin: 7px;
+    margin: 8px;
   }
 
   section {
-    padding: 20px;
+    padding: 22px;
   }
 }
-/* Spinning vinyl record */
 
-.music-player {
-  max-width: 450px;
-  margin: 25px auto;
-  position: relative;
-  padding-top: 10px;
-}
-
-.music-player::before {
-  content: "";
-  display: block;
-  width: 150px;
-  height: 150px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle,
-      #684456 0 12%,
-      #d8c6a4 13% 17%,
-      #171715 18% 25%,
-      #333 26% 27%,
-      #171715 28% 45%,
-      #333 46% 47%,
-      #171715 48% 65%,
-      #333 66% 67%,
-      #171715 68% 100%);
-  animation: spin 4s linear infinite;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+@media (prefers-reduced-motion: reduce) {
+  .vinyl {
+    animation: none;
   }
 }
