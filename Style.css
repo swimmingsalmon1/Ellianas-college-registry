@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Special+Elite&display=swap');
+
+:root {
+  --olive: #596044;
+  --dark-olive: #353d2e;
+  --plum: #684456;
+  --cream: #eee7d9;
+  --paper: #e3dac9;
+  --brown: #554638;
+  --muted: #9b8b76;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--olive);
+  background-image:
+    radial-gradient(#ffffff12 1px, transparent 1px);
+  background-size: 5px 5px;
+  color: var(--brown);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+}
+
+.banner {
+  min-height: 270px;
+  padding: 70px 20px;
+  text-align: center;
+  color: var(--cream);
+  background:
+    linear-gradient(#30372888, #30372899),
+    linear-gradient(135deg, #788064, #343d30);
+  border-bottom: 7px double var(--paper);
+}
+
+.banner h1 {
+  font-size: clamp(38px, 8vw, 68px);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.banner p {
+  font-family: 'Special Elite', monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+nav {
+  background: var(--plum);
+  padding: 16px;
+  text-align: center;
+  border-bottom: 3px solid var(--paper);
+}
+
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  margin: 0 15px;
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+}
+
+nav a:hover {
+  color: #d8c6a4;
+  text-decoration: underline;
+}
+
+main {
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+section {
+  background: var(--cream);
+  padding: 30px;
+  margin-bottom: 25px;
+  border: 1px solid var(--paper);
+  box-shadow: 5px 5px 0 #292f2344;
+}
+
+section h2 {
+  color: var(--plum);
+  font-size: 30px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--muted);
+  padding-bottom: 10px;
+}
+
+section p {
+  line-height: 1.7;
+}
+
+.welcome {
+  text-align: center;
+  background: var(--paper);
+}
+
+.wishlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--cream);
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  nav a {
+    display: inline-block;
+    margin: 7px;
+  }
+
+  section {
+    padding: 20px;
+  }
+}
