@@ -128,3 +128,41 @@ footer {
     padding: 20px;
   }
 }
+/* Spinning vinyl record */
+
+.music-player {
+  max-width: 450px;
+  margin: 25px auto;
+  position: relative;
+  padding-top: 10px;
+}
+
+.music-player::before {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle,
+      #684456 0 12%,
+      #d8c6a4 13% 17%,
+      #171715 18% 25%,
+      #333 26% 27%,
+      #171715 28% 45%,
+      #333 46% 47%,
+      #171715 48% 65%,
+      #333 66% 67%,
+      #171715 68% 100%);
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
